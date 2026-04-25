@@ -1,0 +1,14 @@
+All done. Here's what was built:
+
+**Full-stack gym tracker app** committed as `6303001`. The app includes:
+
+- **Backend** (`server/`): Express + SQLite with 4 route groups — users, exercises (ExerciseDB proxy), workouts (plan generation with 12 templates), and logs (with streak calculation)
+- **Frontend** (`client/`): React + Vite + Tailwind CSS with:
+  - 3-step onboarding (name/age, fitness level, goal)
+  - Dashboard with stats cards (streak, workout days, exercises logged)
+  - Workout plan view with day tabs and exercise cards (fetches images from ExerciseDB)
+  - Workout logging with sets/reps/weight per exercise
+
+**To run:**
+- Terminal 1: `cd server && node index.js`
+- Terminal 2: `cd client && npm run dev`
