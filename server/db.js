@@ -50,6 +50,20 @@ function initDb() {
       FOREIGN KEY (plan_id) REFERENCES workout_plans(id),
       FOREIGN KEY (plan_exercise_id) REFERENCES plan_exercises(id)
     );
+
+    CREATE TABLE IF NOT EXISTS food_profiles (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id INTEGER NOT NULL UNIQUE,
+      diet_type TEXT NOT NULL CHECK(diet_type IN ('omnivore', 'vegetarian', 'vegan', 'pescatarian', 'keto', 'paleo')),
+      allergies TEXT NOT NULL DEFAULT '[]',
+      daily_calories INTEGER NOT NULL,
+      meals_per_day INTEGER NOT NULL,
+      foods_to_avoid TEXT NOT NULL DEFAULT '',
+      foods_enjoyed TEXT NOT NULL DEFAULT '',
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      FOREIGN KEY (user_id) REFERENCES users(id)
+    );
   `);
 }
 

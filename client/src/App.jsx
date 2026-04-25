@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { useState, useEffect } from 'react'
 import Onboarding from './pages/Onboarding'
 import Dashboard from './pages/Dashboard'
+import FoodQuestionnaire from './pages/FoodQuestionnaire'
 
 function App() {
   const [user, setUser] = useState(null)
@@ -37,6 +38,10 @@ function App() {
         <Route
           path="/dashboard"
           element={user ? <Dashboard user={user} setUser={setUser} /> : <Navigate to="/onboarding" />}
+        />
+        <Route
+          path="/food"
+          element={user ? <FoodQuestionnaire user={user} /> : <Navigate to="/onboarding" />}
         />
       </Routes>
     </BrowserRouter>

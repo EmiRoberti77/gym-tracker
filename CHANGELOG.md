@@ -8,8 +8,17 @@
 - [x] Exercise cards with images from ExerciseDB API
 - [x] Workout logging: log completed exercises with sets/reps/weight
 - [x] Progress tracking: dashboard with streaks and completed workouts
+- [x] Food questionnaire: capture diet type, allergies, daily calories, meals/day, food prefs
 
 ## Completed
+
+### 2026-04-25 — Food questionnaire
+- Added `food_profiles` table (one-per-user) to SQLite schema
+- New API at `/api/food-profile/:userId` (GET / POST upsert) with input validation
+- New `/food` route with multi-step `FoodQuestionnaire` page (diet type, allergies, daily targets, food prefs)
+- Dashboard shows `FoodProfileCard` summarizing diet/calories/meals/allergies with edit link
+- Smoke-tested end to end: create, fetch, update, validation errors, missing-user 404
+
 
 ### 2026-04-14 — Full app implementation
 - Set up Express server (port 3001) with CORS and JSON middleware

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import WorkoutPlan from '../components/WorkoutPlan'
 import LogWorkout from '../components/LogWorkout'
 import Stats from '../components/Stats'
+import FoodProfileCard from '../components/FoodProfileCard'
 
 export default function Dashboard({ user, setUser }) {
   const [plan, setPlan] = useState(null)
@@ -51,6 +52,8 @@ export default function Dashboard({ user, setUser }) {
 
       <div className="max-w-4xl mx-auto p-4">
         <Stats stats={stats} />
+
+        <FoodProfileCard userId={user.id} />
 
         <div className="flex gap-2 mb-6">
           <button
