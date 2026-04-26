@@ -11,10 +11,13 @@ router.get('/current', (req, res) => {
       currentUserId = user.id;
       return res.json(user);
     }
-    return res.status(404).json({ error: 'No user found' });
+    return res.json(null);
   }
   const user = db.prepare('SELECT * FROM users WHERE id = ?').get(currentUserId);
-  if (!user) return res.status(404).json({ error: 'User not found' });
+  if (!user) {
+    currentUserId = null;
+    return res.json(null);
+  }
   res.json(user);
 });
 

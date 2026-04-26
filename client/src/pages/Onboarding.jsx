@@ -26,14 +26,28 @@ export default function Onboarding({ onComplete }) {
       const res = await fetch('/api/users', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, age: parseInt(form.age) }),
+        body: JSON.stringify({ ...form, age: parseInt(form.age, 10) }),
       })
-      if (!res.ok) throw new Error('Failed to create profile')
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}))
+        const msg = body.error || `Could not create profile (HTTP ${res.status})`
+        throw new Error(msg)
+      }
       const user = await res.json()
       onComplete(user)
       navigate('/dashboard')
     } catch (e) {
-      setError(e.message)
+      const msg = typeof e?.message === 'string' ? e.message : ''
+      const network =
+        e instanceof TypeError ||
+        /failed to fetch|load failed|network request failed/i.test(msg)
+      if (network) {
+        setError(
+          'Cannot reach the API. In another terminal run: cd server && npm start (port 3001), then try again.',
+        )
+      } else {
+        setError(msg || 'Something went wrong')
+      }
     }
   }
 

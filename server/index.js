@@ -8,7 +8,7 @@ const logRoutes = require('./routes/logs');
 const foodProfileRoutes = require('./routes/foodProfiles');
 
 const app = express();
-const PORT = 3001;
+const PORT = 4000;
 
 app.use(cors());
 app.use(express.json());
@@ -23,4 +23,5 @@ app.use('/api/food-profile', foodProfileRoutes);
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
+  console.log('Keep this terminal open while you use the app. Press Ctrl+C to stop.');
 });

@@ -26,17 +26,19 @@ Data is stored in a local **SQLite** file; there is no separate database server 
 
 ## Getting started
 
-Install dependencies and start the API and the web app in **two terminals**.
+Install dependencies, then use **two terminal tabs (or two windows)**: one for the API, one for the Vite dev server. The API process is **meant to keep running** with **no new shell prompt** under it; if you get your prompt back, you stopped the server (for example with **Ctrl+C**) or something exited with an error.
 
 **1. API (Express, port 3001)**
 
 ```bash
 cd server
 npm install
-node index.js
+npm start
 ```
 
-You should see: `Server running on http://localhost:3001`
+You should see: `Server running on http://localhost:3001` and a line that says to keep the terminal open. The script `npm run dev` in `server/` uses **Node’s `--watch`** and will print messages like `Restarting 'index.js'` / `Completed running` when the process restarts or stops; that is expected when you edit server files. For a plain long‑running process, use **`npm start`**.
+
+`npm start` and `node index.js` are equivalent.
 
 **2. Web UI (Vite dev server, port 5173)**
 
